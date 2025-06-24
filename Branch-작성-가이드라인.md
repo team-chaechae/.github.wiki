@@ -31,7 +31,7 @@
    ```
    feat/#이슈번호/상위브랜치-기반-기능명
    ```
-   - 예: `feat/#13/base-api/add-logic` → `feat/#10/base-api` 브랜치 기반
+   - 예: `feat/#13/base-api-add-logic` → `feat/#10/base-api` 브랜치 기반
 
 - PR 작성 시 반드시 **base 브랜치를 명확하게 지정**하여 병합 순서와 의도를 전달합니다.
    - 예: `feat/#13/base-api/add-logic` → `feat/#10/base-api`로 PR
