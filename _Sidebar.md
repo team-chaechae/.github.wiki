@@ -11,6 +11,10 @@
     <li><a href="https://github.com/team-chaechae/.github/wiki/Branch-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8">Branch Convention</a></li>
     <li><a href="https://github.com/team-chaechae/.github/wiki/DTO-%EC%BB%A8%EB%B0%B4%EC%85%98-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8">DTO Convention</a></li>
     <li><a href="https://github.com/team-chaechae/.github/wiki/Package-%EC%BB%A8%EB%B0%B4%EC%85%98">Package Convention</a></li>
- </ul>
+  </ul>
 </details>
 
+<h1> 📌 트러블 슈팅 </h1>
+  <ul>
+    <li><a href="https://github.com/team-chaechae/.github/wiki/%EA%B2%80%EC%83%89%EA%B8%B0-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0">검색기 성능 개선</a></li>
+  </ul>
