@@ -10,8 +10,8 @@ Uvicorn '0.35.0'
 
 <aside>
 
-Spring Boot에서 FastAPI로 **POST** 요청을 보내는 과정에서 **422 Unprocessable Content**가 발생했고, FastAPI 콘솔에는  
-`Unsupported upgrade request`, `Invalid HTTP request received`가 반복적으로 출력되는 문제가 발생함.
+Spring Boot에서 FastAPI로 **POST** 요청을 보내는 과정에서 **422 Unprocessable Content**가 발생했고, <br> 
+FastAPI 콘솔에는 `Unsupported upgrade request`, `Invalid HTTP request received`가 반복적으로 출력되는 문제가 발생함.
 
 요청 본문이 비어 있거나 포맷이 잘못된 것처럼 보였지만, 동일 DTO/페이로드로도 **일관되게 실패**하는 것을 확인.  
 **추가 인프라 변경 없이 원인 규명 → 설정 개선**으로 문제를 해결하고자 하였음.
@@ -75,9 +75,9 @@ public JdkClientHttpRequestFactory() {
 
 <img width="706" height="475" alt="스크린샷 2025-09-25 오전 1 56 27" src="https://github.com/user-attachments/assets/5ed70ae6-7d4e-43b9-8799-d0f0dd87d0e0" />
 
-문서에 따르면 JDK 내장 **HttpClient**는 기본값으로 **HTTP/2**를 우선 시도한다. 
-FastAPI(Uvicorn)가 HTTP/1.1을 기대하는 환경이라면 이 업그레이드 과정에서 요청이 거부되어 통신 실패로 이어질 수 있다. 
-따라서 해결책은 **HTTP/1.1로 고정된 클라이언트를 사용**하거나, JDK HttpClient를 HTTP/1.1로 강제 설정하는 것이라고 판단된다.
+문서에 따르면 JDK 내장 **HttpClient**는 기본값으로 **HTTP/2**를 우선 시도한다. <br> 
+FastAPI(Uvicorn)가 HTTP/1.1을 기대하는 환경이라면 이 업그레이드 과정에서 요청이 거부되어 통신 실패로 이어질 수 있다.<br> 
+따라서 해결책은 **HTTP/1.1로 고정된 클라이언트를 사용**하거나, JDK HttpClient를 HTTP/1.1로 강제 설정하는 것이라고 판단된다.<br> 
 
 ## 📍 HTTP/1.1로 고정된 클라이언트를 사용
 ### Apache HttpClient (HttpComponentsClientHttpRequestFactory) 내부
@@ -130,7 +130,7 @@ Builder() {
     this.initialWindowSize = 65535;
 }
 ```
-Http1Config.DEFAULT의 Builder 초기값을 보면 version = HttpVersion.HTTP_1_1로 되어있는 것을 볼 수 있다.
+Http1Config.DEFAULT의 Builder 초기값을 보면 version = HttpVersion.HTTP_1_1로 되어있는 것을 볼 수 있다.<br> 
 즉, 별도 HTTP/2 설정이 없으면 **Apache HttpClient는 HTTP/1.1을 기본으로 사용**된다는 것이다.
 
 ## 📍 **해결**
