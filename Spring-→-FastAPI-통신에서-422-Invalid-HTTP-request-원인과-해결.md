@@ -1,10 +1,10 @@
 ## 📍 환경
-###java
+```java
 JDK '17'
 Springboot '3.5.3'
 FastAPI '0.116.1'
 Uvicorn '0.35.0'
-###
+```
 
 ## 📍 **증상 요약**
 
