@@ -158,15 +158,12 @@ public class HttpClientConfig {
 ### RestClient에 Apache 팩토리 적용
 ```java
 @Configuration
-public class HttpClientConfig {
+public class RestClientConfig {
 
     @Bean
-    public HttpClient httpClient() {
-        return HttpClients.custom()
-                .setConnectionReuseStrategy(DefaultConnectionReuseStrategy.INSTANCE)
-                .setKeepAliveStrategy(new DefaultConnectionKeepAliveStrategy())
-                .setConnectionBackoffStrategy(new DefaultBackoffStrategy())
-                .evictExpiredConnections()
+    public RestClient restClient(HttpClient httpClient) {
+        return RestClient.builder()
+                .requestFactory(new HttpComponentsClientHttpRequestFactory(httpClient))
                 .build();
     }
 
